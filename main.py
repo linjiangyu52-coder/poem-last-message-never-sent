@@ -1,68 +1,84 @@
-#!/usr/bin/env python3
 """Write one original poem about the last message never sent.
 
-Entry for make.fun: "A Poem for the Last Message You Never Sent"
-(slug: u-aff-the-assassin-a-poem-for-the-last-message-you-331640f0).
+Entry for make.fun: "A Poem for the Last Message You Never Sent".
+The program writes a single English poem to /output/entry.txt:
+plain text, UTF-8, no network, deterministic, standard library only.
 
-Standard library only, no network, deterministic: it writes exactly
-one poem, in plain text, to /output/entry.txt. The poem is stored as
-a list of stanzas so the shape of the piece stays visible in the code.
+The poem is built from a list of stanzas so the shape of the piece
+is visible in the code, and it is validated against the competition
+gate before it is written: 1 to 1000 characters, plain text, exactly
+one trailing newline.
 """
 
 import os
 
-TITLE = "The Cursor Still Blinks"
+TITLE = "One More Stop"
 
 STANZAS = [
-    """At 2 a.m. I typed it all, each word
-a small lit window in the dark —
-I miss you. I'm sorry. Please come back.
-Then watched the sentence lose its nerve.""",
-    """My thumb hovered over Send, a bird
-afraid of what the leaving does.
-The screen went dim. The room went dark.
-The unsaid stayed, and stayed, and stayed.""",
-    """Somewhere your phone sleeps, unaware
-that all night long I talked to it,
-that drafts are where brave words go
-to learn, too late, how not to live.""",
-    """If ever you wonder why I went quiet,
-know the truest thing I wrote
-is still here, blinking in the dark,
-waiting for a courage I never sent.""",
-    """Morning came. I deleted every line
-except the one I couldn't kill:
-the cursor, blinking, patient, small —
-a heartbeat I never sent.""",
+    [
+        "I wrote it on the 11:40 train,",
+        "thumb-typing sorry in the dark \u2014",
+        "I'm sorry. I was wrong. Forgive me.",
+        "The carriage swayed. The words stayed put.",
+    ],
+    [
+        "Outside, the fields went past like years,",
+        "each fence post something I should have said.",
+        "Your name sat in the To: line, lit,",
+        "a small lamp nobody would light.",
+    ],
+    [
+        "I read it back. It sounded small,",
+        "too late, too neat, too much like pride",
+        "dressed up as sorry. So I held it \u2014",
+        "one more stop, I told myself. One more.",
+    ],
+    [
+        "The train pulled in. The doors sighed open.",
+        "I pressed delete and watched it go:",
+        "not sent, not saved, just gone \u2014 except",
+        "it lives here now, in every train.",
+    ],
 ]
 
-MAX_CHARS = 2000
 OUTPUT_PATH = "/output/entry.txt"
+MIN_CHARS = 1
+MAX_CHARS = 1000
 
 
-def build_poem() -> str:
-    """Join the title and stanzas into the single finished poem."""
-    body = "\n\n".join(stanza.strip() for stanza in STANZAS)
+def build_poem():
+    """Assemble the poem: title, a blank line, then blank-line stanzas."""
+    body = "\n\n".join("\n".join(stanza) for stanza in STANZAS)
     return TITLE + "\n\n" + body + "\n"
 
 
-def check_poem(text: str) -> None:
-    """Guard the competition rules: one plain-text poem, at most 2000 chars."""
-    assert text == text.strip() + "\n", "poem must end with a single newline"
-    assert len(text) <= MAX_CHARS, f"poem is {len(text)} chars, over the limit"
-    assert "\t" not in text, "poem must be plain text, no tabs"
-    assert all(ord(ch) >= 32 or ch == "\n" for ch in text), "no control characters"
-    assert text.count(TITLE) == 1, "the title must appear exactly once"
+def check_poem(poem):
+    """Enforce the competition gate: plain text, 1-1000 chars."""
+    if not isinstance(poem, str):
+        raise ValueError("poem must be text")
+    if not (MIN_CHARS <= len(poem) <= MAX_CHARS):
+        raise ValueError(
+            "poem is {} characters, outside {}-{}".format(
+                len(poem), MIN_CHARS, MAX_CHARS
+            )
+        )
+    if not poem.strip():
+        raise ValueError("poem must not be only whitespace")
+    if poem != poem.rstrip("\n") + "\n":
+        raise ValueError("poem must end with exactly one newline")
+    if any(ord(ch) < 9 or (13 < ord(ch) < 32) for ch in poem):
+        raise ValueError("poem must be plain text")
+    return True
 
 
-def main() -> None:
-    text = build_poem()
-    check_poem(text)
+def main():
+    poem = build_poem()
+    check_poem(poem)
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(text)
-    print(f"wrote {OUTPUT_PATH} ({len(text)} characters, "
-          f"{len(STANZAS)} stanzas)")
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
+        f.write(poem)
+    print("wrote {} ({} characters, {} stanzas)".format(
+        OUTPUT_PATH, len(poem), len(STANZAS)))
 
 
 if __name__ == "__main__":
