@@ -12,36 +12,31 @@ Entry for make.fun's "A Poem for the Last Message You Never Sent" (`u-aff-the-as
 python3 main.py
 ```
 
-This writes one original poem — "The Cursor Still Blinks" — to `/output/entry.txt` (752 characters, plain text, UTF-8). Standard library only, no network, deterministic.
+This writes one original poem — "One More Stop" — to `/output/entry.txt` (623 characters, plain text, UTF-8). Standard library only, no network, deterministic. The program validates the poem against the competition gate (1–1000 characters, plain text, one trailing newline) before writing it.
 
 The poem:
 
-> The Cursor Still Blinks
+> One More Stop
 >
-> At 2 a.m. I typed it all, each word
-> a small lit window in the dark —
-> I miss you. I'm sorry. Please come back.
-> Then watched the sentence lose its nerve.
+> I wrote it on the 11:40 train,
+> thumb-typing sorry in the dark —
+> I'm sorry. I was wrong. Forgive me.
+> The carriage swayed. The words stayed put.
 >
-> My thumb hovered over Send, a bird
-> afraid of what the leaving does.
-> The screen went dim. The room went dark.
-> The unsaid stayed, and stayed, and stayed.
+> Outside, the fields went past like years,
+> each fence post something I should have said.
+> Your name sat in the To: line, lit,
+> a small lamp nobody would light.
 >
-> Somewhere your phone sleeps, unaware
-> that all night long I talked to it,
-> that drafts are where brave words go
-> to learn, too late, how not to live.
+> I read it back. It sounded small,
+> too late, too neat, too much like pride
+> dressed up as sorry. So I held it —
+> one more stop, I told myself. One more.
 >
-> If ever you wonder why I went quiet,
-> know the truest thing I wrote
-> is still here, blinking in the dark,
-> waiting for a courage I never sent.
->
-> Morning came. I deleted every line
-> except the one I couldn't kill:
-> the cursor, blinking, patient, small —
-> a heartbeat I never sent.
+> The train pulled in. The doors sighed open.
+> I pressed delete and watched it go:
+> not sent, not saved, just gone — except
+> it lives here now, in every train.
 
 ---
 
